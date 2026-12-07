@@ -6,6 +6,10 @@ DOI: [10.5281/zenodo.24936052](https://doi.org/10.5281/zenodo.24936052)
 
 The inverse roots of a nontrivial Hayes character over the field with three elements satisfy a known square-root bound. This paper gives an elementary proof based on moments of character sums. The theorem has been checked in Lean 4.
 
+## Background
+
+This bound is not new. It follows from Weil's Riemann hypothesis for curves over finite fields, as observed by Rhin (G. Rhin, *Répartition modulo 1 dans un corps de séries formelles sur un corps fini*, Dissertationes Math. 95, 1972), and Gorodetsky states the factorization and the inverse-root bound for these characters (O. Gorodetsky, Mathematika 66 (2020), 373–394, https://doi.org/10.1112/mtk.12032, equations (3.6)–(3.7) of arXiv:1810.00483v2). Over $`\mathbb F_3`$ the classical result is sharper and gives $`|\alpha|\in\{1,\sqrt3\}`$; the theorem below keeps only the upper bound. What is new, in the paper and in this formalization, is an elementary proof: a point count of Stepanov–Bombieri type (S. A. Stepanov 1969; E. Bombieri, Séminaire Bourbaki, Exp. 430, 1974) on explicit towers of Artin–Schreier and Kummer extensions, which does not use the Riemann hypothesis for curves.
+
 ## Main theorem
 
 Let $`M`$ be a monic polynomial over $`\mathbb F_3`$, let $`\ell\geq 0`$ be an integer, and let $`\chi`$ be a nontrivial complex character of

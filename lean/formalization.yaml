@@ -15,6 +15,14 @@ project:
     monic polynomials P of degree n. The value is zero if the class of P
     modulo M is a nonunit. Otherwise it is χ evaluated on that class and
     the truncation modulo u^(ℓ+1) of u^n P(1/u).
+    Background: this bound is known. It follows from Weil's Riemann hypothesis
+    for curves over finite fields, as observed by Rhin (Dissertationes Math. 95,
+    1972), and Gorodetsky states it for these characters (Mathematika 66 (2020),
+    373-394, equations (3.6)-(3.7) of arXiv:1810.00483v2); over F₃ the classical
+    result even gives |α| ∈ {1, √3}. What is new, in the paper and in this
+    formalization, is an elementary proof: a point count of Stepanov-Bombieri
+    type on explicit towers of Artin-Schreier and Kummer extensions, which does
+    not use the Riemann hypothesis for curves.
   authors: ["Ruiyi Zhang"]
   license: "Apache-2.0"
   responsible_maintainers: ["Ruiyi Zhang"]
