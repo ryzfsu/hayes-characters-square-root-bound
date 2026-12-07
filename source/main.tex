@@ -1,0 +1,216 @@
+\documentclass[11pt]{amsart}
+\usepackage{fullpage}
+\usepackage{amssymb,mathtools}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\decl}[1]{\textup{(\nolinkurl{#1})}}
+\newcommand{\module}[1]{\textup{\nolinkurl{#1}}}
+\hypersetup{pdftitle={An elementary proof of a square-root bound for Hayes characters},pdfauthor={Ruiyi Zhang}}
+\begin{document}
+\title[Square-root bound for Hayes characters]{An elementary proof of a square-root bound for Hayes characters}
+\author{Ruiyi Zhang}
+\address{Independent Researcher, Columbia, Maryland, USA}
+\email{ryzfsu@gmail.com}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 11T55, Secondary 11T23}
+\keywords{Hayes characters, finite fields, Lang maps, character sums, Stepanov's method}
+\begin{abstract}
+Fix a monic modulus $M$ in $\mathbb F_3[t]$ and a depth $\ell$. We consider characters that record the residue of a monic polynomial modulo $M$ and the $\ell$ coefficients below its leading term. The L-function of a nonprincipal character, the generating series of its values on monic polynomials, is a polynomial of degree at most $\deg M+\ell-1$. Each of its inverse roots satisfies $|\alpha|\le\sqrt{3}$. This bound is known: it follows from Weil's Riemann hypothesis for curves, as observed by Rhin. The classical result is sharper and gives $|\alpha|\in\{1,\sqrt{3}\}$. We give a new, elementary proof. It counts points on explicit towers of Artin--Schreier and Kummer extensions by a method of Stepanov--Bombieri type, without the Riemann hypothesis for curves. This bounds the character sums over extensions whose degrees lie in a fixed progression. The bound is a constant multiple of the square root of the field size, and such bounds suffice for the inverse-root estimate. The proof is checked in Lean~4 using only the standard axioms.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Hayes introduced characters that record the residue of a monic polynomial and a fixed number of its leading coefficients \cite{Hayes}. Effinger and Hayes use them in additive problems \cite{EH}. Weil's Riemann hypothesis for curves over finite fields is stated in \cite[\S I, p.~234, (1)--(3)]{Bombieri}. Gorodetsky attributes its application to these characters to Rhin \cite[Chapitre~2]{Rhin}, in the discussion preceding \cite[(3.6)]{G} (equation numbers refer to arXiv v2). There a residue class and leading coefficients are imposed at the same time, and Gorodetsky states the factorization and the inverse-root bound \cite[\S3, (3.6)--(3.7)]{G}. So the bound in Theorem~\ref{th:main} below is known. This paper gives a new, elementary proof of it.
+
+For a monic $M\in\F[t]$, let $G_M=(\F[t]/(M))^\times$. For $\ell\ge 0$, let $T_\ell$ be the group of polynomials with constant coefficient one modulo $u^{\ell+1}$. For monic $P$ put $P^*(u)=u^{\deg P}P(1/u)$. Given a character $\chi:G_M\times T_\ell\to\mathbb C^\times$, put
+\[
+ w_\chi(P)=
+ \begin{cases}
+ \chi(P\bmod M,P^*\bmod u^{\ell+1})&\text{if }P\bmod M\in G_M,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+The depth $\ell=0$ gives the trivial factor at infinity. The modulus $M=1$ gives the trivial finite factor. For $M=1$ and $\ell=0$ the full group is trivial, so no character satisfies the nonprincipality hypothesis.
+
+Names in parentheses are the corresponding declarations in the Lean formalization.
+
+\begin{theorem}\label{th:main}
+Let $M\in\F[t]$ be monic, let $\ell\in\mathbb N$, and let $\chi$ be a nonprincipal character of $G_M\times T_\ell$. There exists a list $\alpha_1,\ldots,\alpha_b\in\mathbb C$ with
+\begin{gather}
+ b\le\max\{\deg M+\ell-1,0\},\qquad
+ |\alpha_i|\le\sqrt3\quad (1\le i\le b),\\
+ [z^k]\prod_{i=1}^{b}(1-\alpha_i z)
+   =\sum_{\substack{P\in\F[t]\ \mathrm{monic}\\\deg P=k}}w_\chi(P)
+       \quad(k\in\mathbb N).
+\end{gather}
+\end{theorem}
+
+Over the ternary field the classical result gives $|\alpha|\in\{1,\sqrt{3}\}$. Theorem~\ref{th:main} keeps only the upper bound. The classical bound rests on Weil's theorem for curves. Our proof replaces it by a point count of Stepanov--Bombieri type and does not use the Riemann hypothesis for curves. The whole argument, including the point count, is checked in Lean~4 using only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+We count values of the relative norm through the fibers of the map $y\mapsto \sigma(y)y^{-1}$. This is the Lang map, in the form it takes for the commutative groups used here \cite{Lang}. To bound the number of points we use an auxiliary function with prescribed vanishing. This follows Stepanov's method and Bombieri's extension of it to curves over finite fields \cite{Stepanov,Bombieri}. The resulting moment bounds hold along a fixed progression of extension degrees. They suffice to bound each inverse root.
+
+\section{Split classes and Lang fibers}\label{sec:split}
+Let $s$ be twice the product of the degrees of the distinct monic irreducible factors of $M$ (the empty product is one). We call $s$ the splitting degree. It is positive and even. Let $F=\mathbb F_{3^s}$ and $E=\mathbb F_{3^{sr}}$ for $r\ge 1$. Choose compatible embeddings $\F\subset F\subset E$. Over $F$, the polynomial $M$ has roots $\gamma_i$, the centers, of multiplicities $e_i$. For $K=F,E$ put
+\[
+ H_K=\prod_i(K[u]/(u^{e_i}))^\times\times T_\ell(K),
+\]
+where $T_\ell(K)$ is the depth-$\ell$ group over $K$. On the finite factors, the Chinese remainder map uses the coordinate $t=\gamma_i+u$. Let $\varphi$ cube the coefficients and permute the centers accordingly, fixing $t$ and $u$. For $v\in H_F$, transfer the finite tuple back to the residue algebra by the Chinese remainder isomorphism. Then the product $\prod_{j=0}^{s-1}\varphi^j(v)$ has coefficients in $\F$ in both components. This product defines a norm from $H_F$ to $G_M\times T_\ell$, which is surjective \decl{HayesCharacters.LangFiberCorrespondence.fullBoxNormHom_surjective}. Hence the pullback weight $\omega$ on $H_F$ satisfies $\sum_{h\in H_F} \omega(h)=0$ and $|\omega(h)|\le 1$.
+
+Call $x\in E$ good if $x\ne\gamma_i$ for all $i$. For good $x$, let $a(x)\in H_E$ be the tuple for the monic linear polynomial $t-x$. Let $\mathcal L(y)=\sigma(y)y^{-1}$, where $\sigma$ acts on coefficients by $\zeta\mapsto \zeta^{3^s}$. The relative norm $H_E\to H_F$ is surjective, and its kernel is the image of $\mathcal L$ \decl{HayesCharacters.LangFiberCorrespondence.relNormHom_surjective}, \decl{HayesCharacters.LangFiberCorrespondence.range_langGroupHom_eq_ker_relNormHom}. For both norms, the Chinese remainder decomposition groups the finite factors by Frobenius orbit. If a monic irreducible $P$ occurs in $M$ with multiplicity $e$, let $d=\deg P$ and choose a root $\gamma$ of $P$ in $F$. The map induced by reduction is an isomorphism $\mathbb F_3[t]/(P^e)\cong (F[t]/((t-\gamma)^e))^{\varphi^d}$. Under this map the $P$-adic filtration corresponds to the $(t-\gamma)$-adic filtration on the fixed ring. On each orbit, the norm from a representative factor induces the finite-field norm on constant terms. On successive principal-unit quotients it induces the field trace. Both maps are surjective. The same trace argument applies at infinity, so lifting through the filtrations gives surjectivity. The Lang image lies in the relative norm kernel by telescoping. Since $\ker\mathcal L=H_F$, both have order $|H_E|/|H_F|$. This is the finite-field form of Lang's theorem used here.
+
+For each $h\in H_F$, choose $c_h\in H_E$ with relative norm $h$. Let $B_h$ count the good $x$ for which $a(x)$ has relative norm $h$. Then
+\begin{equation}\label{eq:count}
+ |H_F|B_h=\#\{(x,y)\in E\times H_E:\ x\ne\gamma_i\ \text{for all }i,\ \mathcal L(y)=a(x)c_h^{-1}\}.
+\end{equation}
+Indeed, the equation is soluble exactly when $a(x)c_h^{-1}$ has relative norm one. Each soluble fiber has $|H_F|$ elements. The monic polynomial $P_x=N_{E/\F}(t-x)$ is the product of all conjugate linear factors, counted with repetitions. For good $x$ we have $w_\chi(P_x)=\omega(N_{E/F}a(x))$, since the polynomial norm is compatible with truncation and reversal. For the other $x$ the weight is zero \decl{HayesCharacters.LangFiberCorrespondence.wild_split_crt_dictionary}.
+
+\section{Domains of the towers}\label{sec:domains}
+Throughout this section $q=3^s$. The construction below works equally well for $q=p^f$ in characteristic $p$. The variable $x$ parametrizes the linear polynomials $t-x$.
+
+Take a base ring containing parameters $\tau,\alpha_k,\beta_j$, and put $w_0=1$. At the $j$-th additive step, counting from $j=0$, adjoin $w_{j+1}$ by the monic equation
+\begin{equation}\label{eq:wild-recursion}
+ w_{j+1}^{q}-w_{j+1}
+ =-\tau w_j+\sum_{k=1}^{j}\alpha_k(w_{j+1-k}-\tau w_{j-k})+\beta_j .
+\end{equation}
+At infinity take $\tau=x$ and $\ell$ additive steps. At a finite center $\gamma_i$ of multiplicity $e_i$, take $\tau=(x-\gamma_i)^{-1}$. First adjoin $\eta_i$ by
+\[
+ \eta_i^{q-1}=-c_{0,i}\tau,
+\]
+and then take $e_i-1$ additive steps. We call the adjunction of $\eta_i$ the Kummer step. The equations attached to infinity, or to one center, form a block.
+
+For the Lang equation of \eqref{eq:count} the parameters are as follows. At a finite center, let $\kappa$ be the local component of $c_h$. Then $c_{0,i}$ is the constant coefficient of $\kappa$. The variable $\eta_i$ is the inverse of the constant coefficient of the unknown unit. The $\alpha_k$ are the positive-degree coefficients of $c_{0,i}\kappa^{-1}$ in the local truncated coordinate, and $\beta_j=\alpha_{j+1}$. At infinity the $\alpha_k$ come from the inverse of the top component of $c_h$, again with $\beta_j=\alpha_{j+1}$. Now remove the constant coefficients. In the truncated coordinate $U$ the Lang equation then reads $\sigma(w)=w(1-\tau U)(1+\sum_{k\ge1}\alpha_k U^k)$. Equating coefficients gives \eqref{eq:wild-recursion}. So the points of the Lang equation correspond bijectively to the points of the tower (\module{HayesCharacters.LangTowerPointEquiv}, \module{HayesCharacters.ProductTowerPointEquiv}).
+
+\begin{lemma}\label{lem:domain}
+Let $E$ be a field of prime characteristic $p$, let $q=p^f$ with $f\ge1$, and let $\gamma_1,\ldots,\gamma_n$ be distinct elements of $E$. Fix nonnegative additive depths $\ell$ at infinity and $m_i$ at each finite center. Use $\tau=x$ at infinity and $\tau=(x-\gamma_i)^{-1}$ at center $i$, where the Kummer step precedes the $m_i$ additive steps. Take $c_{0,i}\in E^\times$ and all the $\alpha_k,\beta_j$ in $E$, with independent choices in each block. Over $\overline E(x)$, adjoin the infinity block and then the finite blocks in order, taking the monic quotient at each step. Call the result the generic closure ring. It is an integral domain \decl{HayesCharacters.MomentProof.genericClosureDomainHyp_proved}.
+\end{lemma}
+
+\begin{proof}
+Put $\Omega=\overline E$. We first treat a single block over $\Omega((z))$ with $\tau=z^{-1}$. Write $\delta=-\operatorname{ord}_z$ for the pole degree, extended to an algebraic closure of $\Omega((z))$. Suppose the block has a Kummer step. Every root $\eta$ has degree $1/(q-1)$. So the powers of the root up to exponent $q-2$ have distinct degrees modulo $\mathbb Z$. They are therefore linearly independent over $\Omega((z))$. In this power basis each nonzero element has a unique term of maximum degree. Hence the Kummer quotient is a field, and the value group of its pole degree is $\frac{1}{q-1}\mathbb Z$.
+
+Put $\rho=q-1$ for a finite block and $\rho=1$ at infinity. After $j$ additive steps the degree group is $\frac{1}{\rho q^j}\mathbb Z$. The degree of $w_j$ is $\lambda_j$, where
+\[
+ \lambda_0=0,\qquad \lambda_{j+1}=(1+\lambda_j)/q .
+\]
+These degrees increase strictly. Every $\alpha_k,\beta_j$ has degree at most zero. The other terms involving $\tau$ use $w_{j-k}$ of smaller degree. So the right side of \eqref{eq:wild-recursion} has a unique term of highest degree, namely $-\tau w_j$ of degree $1+\lambda_j$. Every root of the next equation therefore has positive degree $\lambda_{j+1}$. Since $\lambda_{j+1}=(1+q+\cdots+q^j)/q^{j+1}$, its numerator is prime to $p$. Also $\rho$ is prime to $p$. Thus the powers of the new root up to exponent $q-1$ have distinct degrees modulo $\frac{1}{\rho q^j}\mathbb Z$. These powers are therefore linearly independent, and the additive quotient is a field. In its power basis each nonzero element again has a unique term of maximum degree. So the degree group is $\frac{1}{\rho q^{j+1}}\mathbb Z$. By induction, each local block is a field \decl{HayesCharacters.LaurentTower.pureWildTower_laurent_isDomain}, \decl{HayesCharacters.LaurentTower.laurentTower_isDomain}.
+
+For the global tower, embed $\Omega(x)$ into $\Omega((z))$ by $x=z^{-1}$. A monic quotient has the powers below its degree as a basis. So the infinity block embeds in the corresponding local block, and it is a domain. At a finite center $\gamma_i$ use instead the embedding $\Omega(x)\to \Omega((z))$ with $x=\gamma_i+z$. There the additive equations can be solved one after another with roots in $\Omega[[z]]$. Their right sides are integral, and the reduction of each equation has a root in $\Omega$ with derivative $-1$. Here and below, integrality refers to the adjoined roots and the displayed coefficients. Rational base elements are read in $\Omega((z))$.
+
+Call a center unused if its block has not yet been adjoined. A Laurent map at a center is an embedding into $\Omega((z))$ as above. Now suppose that the preceding blocks form a domain with Laurent maps at all unused centers. Being finite over $\Omega(x)$, this domain is a field, and each Laurent map is injective. The Laurent map at the next center $\gamma_i$ sends $(x-\gamma_i)^{-1}$ to $z^{-1}$. By the monic bases, the next block over the preceding field embeds in the corresponding local block. That block is a field by the pole-degree argument. At any other unused center, $\tau=(x-\gamma_i)^{-1}$ is a unit, and the Laurent map extends as follows. The reduced Kummer equation has a nonzero root. There the derivative $(q-1)\eta_i^{q-2}$ is nonzero, so Hensel lifting gives a unit root. The additive equations then lift one by one, by the same derivative argument as at infinity. This completes the induction \decl{HayesCharacters.ProductTower.genericProductStage_isDomain_and_branches}.
+
+It remains to compare the generic closure ring with the tower above. The comparison map identifies the rational parameters. It sends each adjoined root to the root of the same equation. At each monic quotient it acts coefficientwise on the power basis, so it is injective \decl{HayesCharacters.MomentProof.exists_genericClosureToProduct_injective}. The same argument handles the tower over the moved base used in Lemma~\ref{lem:count}. Fix a good $x_0\in E$. The substitution $X=(x-x_0)^{-1}$ gives an injection $E[X]\to \Omega(x)$. It extends to the localization at the denominators $(x_0-\gamma_i)X+1$; we also invert $X$. Under this map the infinity parameter $x_0+X^{-1}$ becomes $x$. The finite parameters $X/((x_0-\gamma_i)X+1)$ become $(x-\gamma_i)^{-1}$. By the monic bases, the corresponding tower then injects into the generic closure ring \decl{HayesCharacters.TowerDomainDescent.movedTower_isDomain_of_closureGeneric}.
+\end{proof}
+
+\section{Counting points and taking moments}\label{sec:count}
+\begin{lemma}\label{lem:count}
+Fix a monic $M$ and a depth $\ell$. There are constants $A\ge0$ and $N\ge1$ depending only on $M,\ell$ with the following property. For every $r\ge N$, the count in \eqref{eq:count} is at most $3^{sr}+A(\sqrt3)^{sr}$, uniformly in $c_h$.
+\end{lemma}
+
+\begin{proof}
+Put $q=3^s$ and $S=3^{sr/2}$, and let $n$ be the number of distinct finite centers. Since $s$ is positive and even, $S\in\mathbb N$ and $|E|=S^2$. So the $S$th power map on $E$ is a Frobenius automorphism whose square is the identity. With $m_i=e_i-1$, the tower has rank
+\[
+ J=q^\ell\prod_{i=1}^n(q-1)q^{m_i}.
+\]
+This is the product of the degrees of its monic equations. At a good base value these equations are separable. If there is one $E$-solution, the Lang fiber is a translate of the kernel ($|\ker\mathcal L|=|H_F|=J$). By Hensel's lemma each solution lifts along the base parameter to a power-series branch. Here we use that the Kummer derivative is nonzero on units and that each additive equation has derivative $-1$.
+
+If all the fibers are empty, there is nothing to prove. Otherwise fix a good base value $x_0$ with a nonempty fiber. Use the coordinate $X=(x-x_0)^{-1}$, and set
+\[
+ W_{x_0}(X)=X\prod_{i=1}^n\bigl(1+(x_0-\gamma_i)X\bigr).
+\]
+Rewriting the tower in $X$ gives the moved tower, with base the localization $E[X,1/W_{x_0}]$. Call its ring $\mathcal R$. The coordinate change embeds $\mathcal R$ into the generic closure ring of Lemma~\ref{lem:domain}, so $\mathcal R$ is a domain \decl{HayesCharacters.TowerDomainDescent.movedTower_isDomain_of_closureGeneric}. The monic tower equations give an $E[X,1/W_{x_0}]$-basis of $J$ monomials. So $\mathcal R\otimes_{E[X]} E(X)$ is a finite-dimensional domain over $E(X)$, hence a field of degree $J$. Freeness over $E[X,1/W_{x_0}]\subseteq E(X)$ makes the map from $\mathcal R$ into this field injective. Multiplication by any nonzero element of $\mathcal R$ is therefore invertible over $E(X)$, so its determinant, the norm, is nonzero. The split fiber at $x_0$ supplies $J$ branches at $X=\infty$, the infinity branches, with values in $E((X^{-1}))$.
+
+Let $V_L$ be the space of elements of $\mathcal R$ integral over $E[X]$ with pole order at most $L$ in each infinity branch. These spaces are finite-dimensional, and $V_L V_{L'}\subseteq V_{L+L'}$. The counting argument needs bounds on their dimensions and on vanishing orders. Write $Y_I$ for a tower basis monomial. Its digits lie in $[0,q-2]$ for the Kummer generators and in $[0,q-1]$ for the additive generators. Clearing denominators multiplies $Y_I$ by $W_{x_0}^{\epsilon_I}$. For a block of length $\nu$, let $\theta_j$ be the exponent of $w_j$ in the forward order of \eqref{eq:wild-recursion}. The additive contribution to $\epsilon_I$ is $\sum_{j=1}^\nu j\theta_j$. A finite block also contributes its Kummer digit. To see this, note that $W_{x_0}\tau\in E[X]$ for both choices of the parameter $\tau$. So multiplying the Kummer equation by $W_{x_0}^{q-1}$ gives a monic integral equation for $W_{x_0}\eta$. We proceed inductively. Multiply \eqref{eq:wild-recursion} by $W_{x_0}^{q(j+1)}$ and write $\tilde w_h=W_{x_0}^h w_h$ for $h\le j$. Every coefficient on the right is then polynomial in $X$. Indeed, each occurrence of $\tau w_h$ costs at most $h+1$ powers of $W_{x_0}$. This gives a monic equation for $\tilde w_{j+1}$ over the ring of integral elements already constructed. Summing the contributions gives
+\[
+ \epsilon_I\le q\ell^2+\sum_{i=1}^n(q+q m_i^2).
+\]
+The original monomials are regular at the infinity branches. The cleared monomials have pole bound $\pi_I=\epsilon_I\deg W_{x_0}\le C$, where
+\[
+ C=(n+1)\left(q\ell^2+\sum_{i=1}^n(q+q m_i^2)\right),\qquad D=1+JC.
+\]
+Clearing preserves linear independence over $E(X)$. So for $L\ge D$ the elements $X^kW_{x_0}^{\epsilon_I}Y_I$, $0\le k\le L-\pi_I$, are linearly independent over $E$ and lie in $V_L$. There are $J(L+1)-\sum_I \pi_I\ge JL+1-D$ of them (\module{HayesCharacters.TowerHenselAndClearing}, \module{HayesCharacters.ClearedBasisAndSpaces}).
+
+For nonzero $g\in V_L$, let $P_g(X)$ be its field norm over $E(X)$. This norm is nonzero by the field argument above. It belongs to $E[X]$ because $g$ is integral over $E[X]$ and $E[X]$ is integrally closed. At infinity the norm is the product of the $J$ branch values, so $\deg P_g\le JL$. Now take a finite base value $\xi$ with a nonempty fiber. The separability at good base values shown above lets us lift all $J$ solutions. This gives the analogous product after the substitution $X=\xi+z$. To see this, write multiplication by $g$ in the split algebra over the local series field. Its eigenvalues are the branch values. Each finite branch contributes its order to the multiplicity of $\xi$ as a root of $P_g$. So the orders over all rational points of the moved tower add up to at most $JL$. A jet of $g$ at a branch is a finite initial segment of its expansion there. Jets at the infinity branches also show that $V_L$ is finite-dimensional. Suppose the coefficients of $X^L,\ldots,X^0$ vanish at every branch. Then a nonzero $g$ would have a norm vanishing at infinity. This is impossible for a nonzero polynomial \decl{HayesCharacters.MovedPointBound.exists_movedTowerPointBoundData}.
+
+If the moved tower has no rational point, only the removed fiber at $x_0$ contributes. Otherwise pick a rational point $Q_0$ on the moved tower. Let $V_L^0$ consist of the $g\in V_L$ whose first $L$ coefficients vanish at the other $J-1$ branches over $X(Q_0)$. These jet conditions impose at most $(J-1)L$ independent linear equations. So $\dim_E V_L^0\ge L+1-D$ for $L\ge D$. The order at $Q_0$ of any nonzero $g\in V_L^0$ is at most $L$. A larger order would give total order at least $L+1+(J-1)L>JL$. Hence taking the first $L+1$ coefficients at $Q_0$ is injective on $V_L^0$. In particular $\dim_E V_L^0\le L+1$. Row reduction gives a basis with distinct orders in $[0,L]$. Multiplication sends $V_L^0V_{L'}^0$ into $V_{L+L'}^0$.
+
+Assume $S\ge D^2+6D+5$ and put $L_1=S-1$, $L_2=S+2D+3$. Take bases $(g_i)$ of $V_{L_1}^0$ and $(g'_j)$ of $V_{L_2}^0$ with distinct orders at $Q_0$. The products $g_i^S g'_j$ lie in $V_{SL_1+L_2}^0$. There are at least $(S-D)(L_2+1-D)$ index pairs. This number exceeds $SL_1+L_2+1$ by $4S-D^2-6D-4>0$. So the upper dimension bound gives a nonzero coefficient array $(\psi_{ij})$ with
+\[
+ \sum_{i,j}\psi_{ij}g_i^S g'_j=0.
+\]
+Put $\Phi=\sum_{i,j}\psi_{ij}^Sg_i {g'_j}^S\in V_{L_1+SL_2}^0$. At $Q_0$ the products $g_i {g'_j}^S$ have the orders $\operatorname{ord}_{Q_0}(g_i)+S\operatorname{ord}_{Q_0}(g'_j)$. These orders are distinct, because $\operatorname{ord}_{Q_0}(g_i)<S$ and the orders within each basis are distinct. So among the terms with nonzero coefficients the least order cannot cancel, and $\Phi\ne0$. Let $Q$ be a rational point. The $S$th power of $\Phi(Q)$ is the specialization of the displayed relation, because $\zeta^{S^2}=\zeta$ for $\zeta\in E$. Thus $\Phi(Q)=0$. Put $L=L_1+SL_2$. The jet conditions force order at least $L$ at the other $J-1$ points over $X(Q_0)$. The norm bound applied to $\Phi$ also counts the zero at $Q_0$, leaving at most $JL-(J-1)L-1=L-1$ points away from this fiber. Hence the moved tower has at most
+\[
+ J+L-1\le S^2+(2D+4)S+J
+\]
+rational points \decl{HayesCharacters.rationalPointCount_le}.
+
+The substitution $X=(x-x_0)^{-1}$ covers every good base value except $x_0$. The fiber over $x_0$ adds at most $J$ further points. The total is at most $S^2+(2D+4)S+2J$. Both $J$ and $D$ depend only on $q,\ell$ and the multiplicities of the roots of $M$. So neither the choice of $x_0$ nor the coefficients of $c_h$ enter either bound. Take $N=D^2+6D+5$ and $A=2D+4+2J$. Then $S=3^{sr/2}\ge r\ge N$ on the required range, and Lemma~\ref{lem:count} follows (\module{HayesCharacters.FullBoxMomentsClosure}).
+\end{proof}
+
+\begin{lemma}\label{lem:moment}
+For nonprincipal $\chi$, the sum $\sum_{x\in E}w_\chi(P_x)$ is $O_{M,\ell}((\sqrt3)^{sr})$ as $r\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Set $B^+=(|E|+AS)/|H_F|$. By Lemma~\ref{lem:count}, $B^+-B_h\ge 0$ for every $h$. The weights sum to zero, so
+\[
+\begin{aligned}
+ \left|\sum_{x\in E}w_\chi(P_x)\right|
+ &=\left|\sum_{h\in H_F}\omega(h)(B_h-B^+)\right|\\
+ &\le |H_F|B^+-\sum_{h\in H_F}B_h
+ = AS+\#\{\gamma_i\}.
+\end{aligned}
+\]
+The number of excluded points is at most $\deg M$, which proves the lemma \decl{HayesCharacters.MomentBounds.fullBoxMomentsF3_of_label_counts}, \decl{HayesCharacters.LangFiberCorrespondence.fullBoxMomentsF3_of_split_lang_counts}, \decl{HayesCharacters.MomentProof.unconditional_fullBoxMomentsF3}.
+\end{proof}
+
+\section{From the moments to the radius}\label{sec:radius}
+For $k\ge\ell$, the $\ell$ coefficients below the leading term of a monic polynomial of degree $k$ parametrize $T_\ell$ bijectively via $(a_1,\ldots,a_\ell)\mapsto 1+a_1u+\cdots+a_\ell u^\ell$. Suppose $k\ge\ell+\deg M$. For each fixed tuple the remaining coefficients range over the vector space of polynomials of degree less than $k-\ell$, including zero. Reduction of this space modulo $M$ is surjective, with fibers of size $3^{k-\ell-\deg M}$. Adding the fixed high terms translates the residues, preserving these multiplicities. Nonunit residues have weight zero, so
+\[
+ \sum_{\substack{P\ \mathrm{monic}\\\deg P=k}}w_\chi(P)
+ =3^{k-\ell-\deg M}
+ \left(\sum_{g\in G_M}\chi(g,1)\right)
+ \left(\sum_{h\in T_\ell}\chi(1,h)\right).
+\]
+Since $\chi$ is nonprincipal, its restriction to at least one factor is nontrivial, and the corresponding sum vanishes by orthogonality. When $M=1$ ($G_M$ trivial), the sum over $T_\ell$ gives the vanishing \decl{HayesCharacters.MomentBounds.fullBox_coeff_eq_zero}. The series with these coefficients is a polynomial with constant coefficient one. Factoring it over $\mathbb C$ gives the inverse-root list and its length bound \decl{HayesCharacters.MomentBounds.fullBox_nonzero_inverse_roots_with_length}.
+
+Unique factorization gives the formal Euler product for this polynomial. Take its logarithmic derivative and multiply by $z$. In degree $j\ge1$ this gives
+\begin{equation}\label{eq:moment}
+ -\sum_{i=1}^b\alpha_i^j
+ =\sum_{d\mid j}d\sum_{\substack{P\ \mathrm{monic\ irreducible}\\ \deg P=d}}w_\chi(P)^{j/d}
+ =\sum_{x\in\mathbb F_{3^j}}w_\chi(P_x).
+\end{equation}
+An irreducible of degree $d\mid j$ has $d$ roots in $\mathbb F_{3^j}$. Each root $x$ gives $P_x=P^{j/d}$ \decl{HayesCharacters.MomentBounds.fullBox_log_derivative}, \decl{HayesCharacters.ArithmeticEuler.sum_normLinear}.
+
+Set $R=(\sqrt3)^s$. Let $\mathcal B$ be the set of distinct values of $\alpha_i^s$, with multiplicities $\mu_\beta>0$ for $\beta\in \mathcal B$. By Lemma~\ref{lem:moment} and \eqref{eq:moment}, the sequence $\Sigma_r=\sum_{\beta\in \mathcal B}\mu_\beta\beta^r$ is $O(R^r)$ for all sufficiently large $r$. Fix $\beta\in \mathcal B$. For each $\beta'\in \mathcal B\setminus\{\beta\}$, apply the operator $\Sigma_r\mapsto \Sigma_{r+1}-\beta'\Sigma_r$ once. Each operation preserves the bound, since a shift by one multiplies the bound by $R$. On a summand $\beta_0^r$ the operator acts as multiplication by $\beta_0-\beta'$. So the resulting sequence is
+\[
+ \mu_\beta\prod_{\beta'\in \mathcal B\setminus\{\beta\}}(\beta-\beta')\,\beta^r.
+\]
+The coefficient is nonzero, so the bound forces $|\beta|\le R$ \decl{HayesCharacters.norm_le_of_list_power_sum_bound}, \decl{HayesCharacters.norm_le_of_extension_power_sum}. Thus $|\alpha_i|\le\sqrt3$ \decl{HayesCharacters.MomentBounds.fullBox_radius_of_norm_sums}.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+\setlength{\emergencystretch}{2em}
+Section~\ref{sec:split} expresses the weighted sums through counts of Lang fibers. Lemma~\ref{lem:domain} shows that the towers attached to these fibers are domains. Lemma~\ref{lem:count} bounds their rational points, and Lemma~\ref{lem:moment} turns these counts into moment bounds. Section~\ref{sec:radius} gives the length bound, the moment identity \eqref{eq:moment} and the bound on each inverse root. This proves Theorem~\ref{th:main} \decl{HayesCharacters.weilHayes_moment_bound}.
+\end{proof}
+
+\section*{Use of AI tools}
+The author devised the method of proof. Codex (OpenAI, GPT-6.2 Astra and GPT-6.2 Sol) carried out the Lean formalization and drafted the manuscript, and Codex (OpenAI, GPT-6.1 Sol) prepared the Lean release package. Antigravity (Google, Gemini 4 Neon), Codex (OpenAI, GPT-6.2 Astra) and Claude Code (Anthropic, Claude Opus 5.5) provided independent blind reviews. Claude Code (Anthropic, Claude Opus 5.5) edited the prose. The author checked every step of the proof and every reference, and takes full responsibility for the content of the paper.
+
+\section*{Statements and declarations}
+{\raggedright
+\textbf{Competing interests.} The author has no competing interests.\par
+\textbf{Funding.} No funding was received for this work.\par
+\textbf{Data availability.} The Lean~4 formalization of Theorem~\ref{th:main} is available at \url{https://github.com/ryzfsu/hayes-characters-square-root-bound}. The axioms of the main declaration are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.\par}
+
+\begin{thebibliography}{9}
+\bibitem{Bombieri} E.~Bombieri, \emph{Counting points on curves over finite fields (d'apr\`es S.~A. Stepanov)}, S\'eminaire Bourbaki, 25\`eme ann\'ee (1972/1973), Exp. No.~430, Lecture Notes in Math., vol.~383, Springer, Berlin, 1974, pp.~234--241, \url{https://www.numdam.org/item/SB_1972-1973__15__234_0/}. MR0429903
+\bibitem{EH} G.~W. Effinger and D.~R. Hayes, \emph{Additive number theory of polynomials over a finite field}, Oxford Mathematical Monographs, The Clarendon Press, Oxford University Press, New York, 1991, \url{https://doi.org/10.1093/oso/9780198535836.001.0001}. MR1143282
+\bibitem{G} O.~Gorodetsky, \emph{Mean values of arithmetic functions in short intervals and in arithmetic progressions in the large-degree limit}, Mathematika \textbf{66} (2020), no.~2, 373--394, \url{https://doi.org/10.1112/mtk.12032}. MR4130329, arXiv:1810.00483v2.
+\bibitem{Hayes} D.~R. Hayes, \emph{The distribution of irreducibles in $\mathrm{GF}[q,x]$}, Trans. Amer. Math. Soc. \textbf{117} (1965), 101--127, \url{https://doi.org/10.1090/S0002-9947-1965-0169838-6}. MR0169838
+\bibitem{Lang} S.~Lang, \emph{Algebraic groups over finite fields}, Amer. J. Math. \textbf{78} (1956), no.~3, 555--563, \url{https://doi.org/10.2307/2372673}. MR0086367
+\bibitem{Rhin} G.~Rhin, \emph{R\'epartition modulo $1$ dans un corps de s\'eries formelles sur un corps fini}, Dissertationes Math. (Rozprawy Mat.) \textbf{95} (1972), 75~pp. MR0349612
+\bibitem{Stepanov} S.~A. Stepanov, \emph{On the number of points of a hyperelliptic curve over a finite prime field}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{33} (1969), 1171--1181; English transl., Math. USSR-Izv. \textbf{3} (1969), no.~5, 1103--1114, \url{https://doi.org/10.1070/IM1969v003n05ABEH000834}. MR0252400
+\end{thebibliography}
+\end{document}

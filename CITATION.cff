@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the following manuscript when using this formalization."
+type: software
+title: "An elementary proof of a square-root bound for Hayes characters"
+authors:
+  - family-names: Zhang
+    given-names: Ruiyi
+preferred-citation:
+  type: manuscript
+  title: "An elementary proof of a square-root bound for Hayes characters"
+  authors:
+    - family-names: Zhang
+      given-names: Ruiyi
+  year: 2026
