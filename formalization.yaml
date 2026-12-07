@@ -47,6 +47,7 @@ automation:
         The model prepared the Lean release package.
 
 review:
+  status: "agent-reviewed"
   notes: >-
     Two consecutive blind review rounds on the manuscript and Lean archive
     before renaming found no mathematical issues. The reviewers were Codex
