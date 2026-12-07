@@ -2,7 +2,10 @@
 
 Ruiyi Zhang
 
-DOI: [10.5281/zenodo.24936052](https://doi.org/10.5281/zenodo.24936052)
+DOI: [10.5281/zenodo.24936052](https://doi.org/10.5281/zenodo.24936052)  
+Lean (Palomar): [PALOMAR-2026-12-07-000064](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000064), verified at commit
+[`41ed23dbe570583c4152585598e7f11bce595778`](https://github.com/ryzfsu/hayes-characters-square-root-bound/tree/41ed23dbe570583c4152585598e7f11bce595778) of the `palomar` branch
+(its Lean files are identical to [`lean/`](lean/) on `main`)
 
 The inverse roots of a nontrivial Hayes character over the field with three elements satisfy a known square-root bound. This paper gives an elementary proof based on moments of character sums. The theorem has been checked in Lean 4.
 
@@ -35,7 +38,8 @@ For every natural degree, including zero, Lean equates the corresponding coeffic
 
 ## Lean
 
-The [Lean package](lean/) includes the challenge statement, solution and build instructions. Theorem 1.1 is `HayesCharacters.weilHayes_moment_bound`. Its axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The [Lean package](lean/) includes the challenge statement, solution and build instructions. The Palomar registry entry [PALOMAR-2026-12-07-000064](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000064) registers commit 41ed23dbe570583c4152585598e7f11bce595778 of the `palomar` branch.
+Theorem 1.1 is `HayesCharacters.weilHayes_moment_bound`. Its axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Citation
 
