@@ -31,13 +31,13 @@ def constant (ell : ℕ) : Truncated K ell →+* K :=
 @[simp] theorem constant_mk (ell : ℕ) (f : Poly K) :
     constant K ell (truncMk K ell f) = f.coeff 0 := rfl
 
-private def constSection (ell : ℕ) : K →+* Truncated K ell :=
+def constSection (ell : ℕ) : K →+* Truncated K ell :=
   (truncMk K ell).comp Polynomial.C
 
-@[simp] private theorem constant_section (ell : ℕ) (a : K) :
+@[simp] theorem constant_section (ell : ℕ) (a : K) :
     constant K ell (constSection K ell a) = a := by simp [constSection]
 
-private theorem trunc_nilpotent (ell : ℕ) {a : Truncated K ell}
+theorem trunc_nilpotent (ell : ℕ) {a : Truncated K ell}
     (ha : constant K ell a = 0) : IsNilpotent a := by
   obtain ⟨f, rfl⟩ := Ideal.Quotient.mk_surjective a
   obtain ⟨g, rfl⟩ := Polynomial.X_dvd_iff.mpr ha
@@ -60,23 +60,23 @@ def topOfConstOne (ell : ℕ) (a : Truncated K ell)
     (ha : constant K ell a = 1) : Top K ell :=
   ⟨(trunc_isUnit K ell ha).unit, Units.ext (by simpa using ha)⟩
 
-@[simp] private theorem topOfConstOne_val (ell : ℕ) (a : Truncated K ell)
+@[simp] theorem topOfConstOne_val (ell : ℕ) (a : Truncated K ell)
     (ha : constant K ell a = 1) :
     ((topOfConstOne K ell a ha).val : Truncated K ell) = a := IsUnit.unit_spec _
 
-private theorem constant_top (ell : ℕ) (a : Top K ell) :
+theorem constant_top (ell : ℕ) (a : Top K ell) :
     constant K ell (a.val : Truncated K ell) = 1 :=
   congrArg Units.val a.property
 
-private def TopFiber (ell : ℕ) := {a : Truncated K ell // constant K ell a = 1}
+def TopFiber (ell : ℕ) := {a : Truncated K ell // constant K ell a = 1}
 
-private def topEquivFiber (ell : ℕ) : Top K ell ≃ TopFiber K ell where
+def topEquivFiber (ell : ℕ) : Top K ell ≃ TopFiber K ell where
   toFun a := ⟨a.val.val, constant_top K ell a⟩
   invFun a := topOfConstOne K ell a.val a.property
   left_inv a := Subtype.ext (Units.ext (topOfConstOne_val K ell _ _))
   right_inv a := Subtype.ext (topOfConstOne_val K ell a.val a.property)
 
-private def truncEquiv (ell : ℕ) : Truncated K ell ≃ K × TopFiber K ell where
+def truncEquiv (ell : ℕ) : Truncated K ell ≃ K × TopFiber K ell where
   toFun a := ⟨constant K ell a,
     ⟨a - constSection K ell (constant K ell a) + 1, by simp⟩⟩
   invFun p := p.2.val - 1 + constSection K ell p.1
