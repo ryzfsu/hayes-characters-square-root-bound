@@ -27,9 +27,12 @@ sources:
   - title: "An elementary proof of a square-root bound for Hayes characters"
     authors: ["Ruiyi Zhang"]
     type: "paper"
+    id: "https://doi.org/10.5281/zenodo.24936052"
+    license: "CC-BY-4.0"
+    location: "https://zenodo.org/records/24936053"
     relationship: "formalizes"
     author_endorsement: "participated"
-    note: "This package formalizes Theorem 1.1 of the manuscript."
+    note: "The paper is published on Zenodo; this package formalizes its Theorem 1.1."
 
 automation:
   methods:

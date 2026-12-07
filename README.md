@@ -2,7 +2,7 @@
 
 Ruiyi Zhang
 
-DOI: Pending Zenodo reservation.
+DOI: [10.5281/zenodo.24936052](https://doi.org/10.5281/zenodo.24936052)
 
 The inverse roots of a nontrivial Hayes character over the field with three elements satisfy a known square-root bound. This paper gives an elementary proof based on moments of character sums. The theorem has been checked in Lean 4.
 
@@ -35,14 +35,17 @@ The [Lean package](lean/) includes the challenge statement, solution and build i
 
 ## Citation
 
-Ruiyi Zhang, *An elementary proof of a square-root bound for Hayes characters*, 2026.
+Ruiyi Zhang, *An elementary proof of a square-root bound for Hayes characters*, preprint, Zenodo, 2026. https://doi.org/10.5281/zenodo.24936052
 
 ```bibtex
 @misc{zhang2026hayes,
   author = {Zhang, Ruiyi},
   title = {An elementary proof of a square-root bound for Hayes characters},
   year = {2026},
-  url = {https://github.com/ryzfsu/hayes-characters-square-root-bound}
+  publisher = {Zenodo},
+  note = {Preprint},
+  doi = {10.5281/zenodo.24936052},
+  url = {https://doi.org/10.5281/zenodo.24936052}
 }
 ```
 

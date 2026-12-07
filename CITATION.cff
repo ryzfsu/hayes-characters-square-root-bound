@@ -5,6 +5,9 @@ title: "An elementary proof of a square-root bound for Hayes characters"
 authors:
   - family-names: Zhang
     given-names: Ruiyi
+doi: 10.5281/zenodo.24936052
+url: "https://doi.org/10.5281/zenodo.24936052"
+repository-code: "https://github.com/ryzfsu/hayes-characters-square-root-bound"
 preferred-citation:
   type: manuscript
   title: "An elementary proof of a square-root bound for Hayes characters"
@@ -12,3 +15,7 @@ preferred-citation:
     - family-names: Zhang
       given-names: Ruiyi
   year: 2026
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.24936052
+  url: "https://doi.org/10.5281/zenodo.24936052"
