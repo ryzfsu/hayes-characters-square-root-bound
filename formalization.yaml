@@ -1,0 +1,62 @@
+# Repository: https://github.com/ryzfsu/hayes-characters-square-root-bound
+version: "v0.4"
+
+project:
+  name: "An elementary proof of a square-root bound for Hayes characters"
+  description: >-
+    Let M be any monic polynomial over ZMod 3 (the field F₃), let ℓ be any natural number,
+    and let χ be any nontrivial complex-valued character of the product
+    of the unit group of F₃[t]/(M) and the group of truncated leading
+    coefficients 1 + u F₃[u]/(u^(ℓ+1)). There exists a finite list of complex
+    numbers α of length at most deg M + ℓ − 1, with natural-number
+    subtraction, such that each |α| is at most √3. For every natural number
+    n, including zero, the coefficient of z^n in the product of (1 − αz)
+    over the list is the sum of the extended character values over all
+    monic polynomials P of degree n. The value is zero if the class of P
+    modulo M is a nonunit. Otherwise it is χ evaluated on that class and
+    the truncation modulo u^(ℓ+1) of u^n P(1/u).
+  authors: ["Ruiyi Zhang"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Ruiyi Zhang"]
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11T55", "11T23"]
+
+sources:
+  - title: "An elementary proof of a square-root bound for Hayes characters"
+    authors: ["Ruiyi Zhang"]
+    type: "paper"
+    id: "https://doi.org/10.5281/zenodo.24936052"
+    license: "CC-BY-4.0"
+    location: "https://zenodo.org/records/24936053"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: "The paper is published on Zenodo; this package formalizes its Theorem 1.1."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Codex (OpenAI, GPT-6.2 Astra and GPT-6.2 Sol)"
+      tool_setup: >-
+        The models carried out the Lean formalization and drafted the
+        manuscript. GPT-6.2 Astra also reviewed the manuscript.
+    - method: "agent"
+      framework: "Codex (OpenAI, GPT-6.1 Sol)"
+      tool_setup: >-
+        The model prepared the Lean release package.
+
+review:
+  notes: >-
+    Two consecutive blind review rounds on the manuscript and Lean archive
+    before renaming found no mathematical issues. The reviewers were Codex
+    (GPT-6.2 Astra), Antigravity (Gemini 4 Neon) and Claude Code (Claude Opus
+    5.5). The later Lean name changes preserved the mathematical statements
+    and proofs.
+
+alignment:
+  namespace: "HayesCharacters"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "HayesCharacters.weilHayes_moment_bound"
+      module: "HayesCharacters.MomentClosure"
